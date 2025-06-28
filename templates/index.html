@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>{% block title %}I'm API Rick Baby! {% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favicon.ico') }}" />
+    <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet" />
+    <style>
+        {% block styling %}
+        body {
+            margin: 0;
+            padding: 0;
+            background-image: url('https://blogscdn.thehut.net/wp-content/uploads/sites/499/2018/09/24160403/rick-and-morty.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.6); /* Slightly darkens background */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        .navbar {
+            z-index: 1000;
+        }
+                  .overlay {
+    background-color: rgba(0, 0, 0, 0.7); /* semi-transparent background */
+    padding: 40px;
+    border-radius: 15px;
+    max-width: 600px;
+    margin: 60px auto;
+    text-align: center;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  form .form-control {
+    max-width: 300px;
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  form .btn {
+    width: auto;
+  }
+
+  h1 {
+    font-family: 'Fredoka One', cursive;
+    color: #a855f7;
+    margin-bottom: 20px;
+    font-size: 3rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    font-family: 'Segoe UI', sans-serif;
+    color: #ffffff;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  hr {
+    border-top: 1px solid #a855f7;
+    margin: 20px auto;
+    width: 80%;
+  }
+              .custom-btn {
+        background-color: #a855f7; /* purple */
+        border-color: #a855f7;
+        font-family: 'Fredoka One', cursive;
+        font-size: 1.1rem;
+        padding: 0.6rem 1.2rem;
+        transition: background-color 0.3s ease;
+        margin: 10px auto;
+    }
+
+    .custom-btn:hover {
+        background-color: #9333ea; /* darker purple */
+        border-color: #9333ea;
+        color: white;
+    }
+    {% endblock %}
+    </style>
+</head>
+<body>
+    <!-- Navigation-->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-bottom">
+        <div class="container px-4 px-lg-5">
+            <a class="navbar-brand" href="{{ url_for('homepage') }}">Rick & Morty Hub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item active"><a class="nav-link" href="{{ url_for('homepage') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('characters_page') }}">Characters</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('episodes_page') }}">Episodes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('locations_page') }}">Locations</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content Overlay -->
+    {% block content %}
+    <div class="overlay">
+        <div>
+            <h1>Welcome to the Multiverse of Rick and Morty!</h1>
+            <p>Join us as we explore every corner of the multiverse—from Rick's wildest inventions to Morty's most chaotic adventures. Whether you're here for theories, episodes, or character deep-dives, you've found your portal to all things Rick and Morty!</p>
+        </div>
+    </div>
+    {% endblock %}
+    <!-- Bootstrap core JS-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>

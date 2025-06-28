@@ -1,0 +1,4 @@
+Flask==3.1.0
+requests==2.32.3
+WTForms==3.2.1
+Bootstrap-Flask==2.4.2

@@ -1,0 +1,33 @@
+{% extends 'index.html' %}
+{% from 'bootstrap5/form.html' import render_form %}
+{% block title %} Find Episode Details {% endblock %}
+<style>
+{% block styling %}
+  {{ super() }}
+          body {
+            margin: 0;
+            padding: 0;
+            background-image: url('https://mrwallpaper.com/images/hd/image-rick-and-morty-in-1080-x-1920-resolution-dm5xxmoff659btk7.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+{% endblock %}
+</style>
+<body>
+  {% block content %}
+      <div class="overlay">
+        <div>
+          <h1>Enter the Portal to an Episode!</h1>
+          <p>Type in an episode number and let Rick's tech do the rest.<br>
+            From alien invasions to interdimensional cable, discover what madness that episode holds!</p>
+          <a href="{{ url_for('get_all_episodes') }}">Get All Episode IDs Using Morty Mind-blowers Labeling!</a>
+          <hr>
+          {{ form.csrf_token }}
+          {{ render_form(form, novalidate = True) }}
+        </div>
+    </div>
+  {% endblock %}
+</body>

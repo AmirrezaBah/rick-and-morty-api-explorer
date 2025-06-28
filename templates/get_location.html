@@ -1,0 +1,32 @@
+{% extends 'index.html' %}
+{% from 'bootstrap5/form.html' import render_form %}
+{% block title %} Find Char Details {% endblock %}
+<style>
+{% block styling %}
+  {{ super() }}
+          body {
+            margin: 0;
+            padding: 0;
+            background-image: url('https://motionbgs.com/media/775/rick-and-morty.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+{% endblock %}
+</style>
+<body>
+  {% block content %}
+      <div class="overlay">
+        <div>
+          <h1>Search for a Location on the Biggest Map of the Multiverse!</h1>
+          <p>Ready to track down a specific spot in the multiverse? 🔍💥 Simply enter the location ID and uncover all the details of that place! Whether it’s a dimension, a planet, or a secret base, you’ll get all the info you need. Get started now and explore the infinite possibilities!</p>
+          <a href="{{ url_for('get_all_locations') }}">Get All Locations' IDs Using the Citadel's Map</a>
+          <hr>
+          {{ form.csrf_token }}
+          {{ render_form(form, novalidate = True) }}
+        </div>
+    </div>
+  {% endblock %}
+</body>

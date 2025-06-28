@@ -1,0 +1,33 @@
+{% extends 'index.html' %}
+{% block title %} Episodes Page {% endblock %}
+<style>
+{% block styling %}
+  {{ super() }}
+          body {
+            margin: 0;
+            padding: 0;
+            background-image: url('https://images7.alphacoders.com/133/1335145.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+{% endblock %}
+</style>
+<body>
+  {% block content %}
+      <div class="overlay">
+        <div>
+          <h1>Pick a Path Through the Multiverse!</h1>
+          <p>Wanna binge all the episodes or zoom in on just one? Your adventure begins here! 🛸<br>
+          Click the button to fetch 'em all, or enter an episode number to deep-dive into specific chaos!</p>
+          <hr>
+          <a href="{{ url_for('get_all_episodes') }}" class="btn custom-btn">Get All Episodes!</a>
+          <a href="{{ url_for('find_episode') }}" class="btn custom-btn">Get a Single Episodes!</a>
+          <a href="{{ url_for('filter_search', query = 'episode') }}" class="btn custom-btn">In-Depth Query!</a>
+        </div>
+    </div>
+  {% endblock %}
+</body>

@@ -1,0 +1,41 @@
+{% extends 'index.html' %}
+{% from 'bootstrap5/form.html' import render_form %}
+{% block title %} Query Search {% endblock %}
+<style>
+{% block styling %}
+  {{ super() }}
+          body {
+            margin: 0;
+            padding: 0;
+            background-image: url('https://m.gettywallpapers.com/wp-content/uploads/2021/07/Rick-and-Morty-Background-Images-HD.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+{% endblock %}
+</style>
+<body>
+  {% block content %}
+      <div class="overlay">
+        <div>
+          <h1>Delve Into the Depths of Character Complexity!</h1>
+          <p>This isn’t your average search! 🧠💥 With this tool, you can explore every layer of your favorite characters—alternate dimensions, hidden traits, and twisted arcs await.<br>
+          Input a character’s name, species, status or gender and prepare for a thorough breakdown of their multiversal existence!</p>
+          <hr>
+          {% if form %}
+                      {% with messages = get_flashed_messages() %}
+                        {% if messages %}
+                            {% for message in messages %}
+                              <p style="color: red;">{{ message }}</p>
+                            {% endfor %}
+                        {% endif %}
+                      {% endwith %}
+            {{ form.csrf_token }}
+            {{ render_form(form, novalidate = True) }}
+          {% endif %}
+        </div>
+    </div>
+  {% endblock %}
+</body>

@@ -20,9 +20,17 @@
   {% block content %}
       <div class="overlay">
         <div>
-          <h1>Delve Into the Depths of Character Complexity!</h1>
-          <p>This isn’t your average search! 🧠💥 With this tool, you can explore every layer of your favorite characters—alternate dimensions, hidden traits, and twisted arcs await.<br>
-          Input a character’s name, species, status or gender and prepare for a thorough breakdown of their multiversal existence!</p>
+          {% if resource == 'character' %}
+          <h1>Search Characters</h1>
+          <p>Filter by name, species, status or gender. Leave a field blank or select Any to omit that filter.</p>
+          {% elif resource == 'episode' %}
+          <h1>Search Episodes</h1>
+          <p>Enter an episode name to find matching episodes.</p>
+          {% elif resource == 'location' %}
+          <h1>Search Locations</h1>
+          <p>Enter a location name, a dimension, or both.</p>
+          {% endif %}
+          <p>Results are returned as paginated JSON from the public API.</p>
           <hr>
           {% if form %}
                       {% with messages = get_flashed_messages() %}
@@ -32,7 +40,7 @@
                             {% endfor %}
                         {% endif %}
                       {% endwith %}
-            {{ form.csrf_token }}
+
             {{ render_form(form, novalidate = True) }}
           {% endif %}
         </div>

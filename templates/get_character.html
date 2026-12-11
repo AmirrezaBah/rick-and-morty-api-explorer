@@ -23,9 +23,9 @@
           <h1>Access the Citadel’s Infinite Data!</h1>
           <p>Need information on a character from a thousand realities? Enter their ID, and we'll pull up the infinite database of the Citadel to uncover their story. 🧬🌌<br>
           Prepare for a deep dive into the multiversal data on every individual, clone, and alternate version!</p>
-                    <a href="{{ url_for('get_all_characters') }}">Get All Characters' IDs Using the Citadel's Database</a>
+                    <a href="{{ url_for('get_all_characters') }}">Browse character IDs (paginated JSON)</a>
           <hr>
-          {{ form.csrf_token }}
+
           {{ render_form(form, novalidate = True) }}
         </div>
     </div>

@@ -23,9 +23,9 @@
           <h1>Enter the Portal to an Episode!</h1>
           <p>Type in an episode number and let Rick's tech do the rest.<br>
             From alien invasions to interdimensional cable, discover what madness that episode holds!</p>
-          <a href="{{ url_for('get_all_episodes') }}">Get All Episode IDs Using Morty Mind-blowers Labeling!</a>
+          <a href="{{ url_for('get_all_episodes') }}">Browse episode IDs (paginated JSON)</a>
           <hr>
-          {{ form.csrf_token }}
+
           {{ render_form(form, novalidate = True) }}
         </div>
     </div>

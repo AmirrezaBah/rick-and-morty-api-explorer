@@ -97,13 +97,13 @@ Forms are displayed as HTML and successful submissions return JSON. Character fi
 
 | HTTP status | Meaning |
 | --- | --- |
-| 400 | Invalid collection page number |
+| 400 | Invalid collection page number or missing/invalid CSRF token |
 | 404 | Unknown filter route or resource not found upstream |
 | 502 | Upstream connection failure, server error or invalid response |
 | 503 | Upstream rate limit |
 | 504 | Upstream request timeout |
 
-Invalid form submissions display validation feedback instead of issuing an API request.
+Invalid form field values display validation feedback instead of issuing an API request. Missing or invalid CSRF tokens are rejected with HTTP 400.
 
 ## Project structure
 

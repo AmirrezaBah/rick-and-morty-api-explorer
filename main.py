@@ -3,7 +3,7 @@ from flask_bootstrap import Bootstrap5
 import os
 import secrets
 import requests
-from flask_wtf import FlaskForm
+from flask_wtf import FlaskForm, CSRFProtect
 from wtforms import IntegerField, SubmitField, StringField, SelectField
 from wtforms.validators import InputRequired, DataRequired, NumberRange, Optional
 
@@ -12,6 +12,7 @@ Bootstrap5(app)
 
 # Use a configured secret for stable sessions; otherwise generate one for local use.
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY') or secrets.token_hex(32)
+CSRFProtect(app)
 API_BASE = 'https://rickandmortyapi.com/api'
 API_TIMEOUT = 10
 

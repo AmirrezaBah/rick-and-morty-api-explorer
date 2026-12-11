@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>{% block title %}I'm API Rick Baby! {% endblock %}</title>
+    <title>{% block title %}Rick and Morty API Explorer{% endblock %}</title>
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favicon.ico') }}" />
     <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet" />
     <style>
@@ -11,6 +11,7 @@
         body {
             margin: 0;
             padding: 0;
+            background-color: #20202b;
             background-image: url('https://blogscdn.thehut.net/wp-content/uploads/sites/499/2018/09/24160403/rick-and-morty.jpeg');
             background-size: cover;
             background-position: center;
@@ -118,7 +119,7 @@
     <div class="overlay">
         <div>
             <h1>Welcome to the Multiverse of Rick and Morty!</h1>
-            <p>Join us as we explore every corner of the multiverse—from Rick's wildest inventions to Morty's most chaotic adventures. Whether you're here for theories, episodes, or character deep-dives, you've found your portal to all things Rick and Morty!</p>
+            <p>Explore characters, episodes and locations using the public Rick and Morty API. Browse paginated results, look up individual IDs, or search using filters.</p>
         </div>
     </div>
     {% endblock %}

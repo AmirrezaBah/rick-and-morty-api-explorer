@@ -102,7 +102,7 @@ class ApiExplorerTests(unittest.TestCase):
         app.config['WTF_CSRF_ENABLED'] = True
         self.upstream({'id': 1})
         response = self.client.post('/find-characters', data={'character_id': '1'})
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, 400)
         self.assertIn(b'CSRF', response.data)
         self.http.assert_not_called()
 
